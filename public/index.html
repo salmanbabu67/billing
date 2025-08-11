@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing System</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                        accent: '#4ecdc4',
+                        accentDark: '#44a08d'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary to-secondary flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-12 text-center max-w-md w-full">
+        <div class="text-6xl mb-4 text-primary">💰</div>
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">Billing System</h1>
+        <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+            Welcome to our comprehensive billing management system. Choose your role to get started.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/admin" class="bg-gradient-to-r from-red-500 to-orange-500 text-white px-8 py-3 rounded-full font-semibold text-lg transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-xl">
+                Admin Panel
+            </a>
+            <a href="/user" class="bg-gradient-to-r from-accent to-accentDark text-white px-8 py-3 rounded-full font-semibold text-lg transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-xl">
+                User Portal
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Unregister service worker if it exists (cleanup from previous version)
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                for(let registration of registrations) {
+                    registration.unregister();
+                    console.log('Unregistered service worker');
+                }
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html> 

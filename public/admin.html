@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Restaurant Billing System</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                        accent: '#4ecdc4',
+                        accentDark: '#44a08d'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Login Section -->
+    <div id="loginSection" class="min-h-screen bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+        <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-md">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Admin Login</h1>
+                <p class="text-gray-600">Enter your admin email to access the dashboard</p>
+            </div>
+            <form id="adminLoginForm">
+                <div class="mb-6">
+                    <label for="adminEmail" class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                    <input type="email" id="adminEmail" name="email" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                           placeholder="admin@billing.com" value="admin@billing.com">
+                </div>
+                <div class="flex gap-3">
+                    <button type="submit" 
+                            class="flex-1 bg-gradient-to-r from-primary to-secondary text-white py-3 rounded-lg font-semibold text-lg transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-xl">
+                        🔓 Login
+                    </button>
+                    <button type="button" id="adminCancelBtn"
+                            class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold text-lg transition-all duration-300 hover:bg-gray-400 hover:transform hover:-translate-y-1 hover:shadow-xl">
+                        ❌ Cancel
+                    </button>
+                </div>
+            </form>
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-600">Demo admin emails:</p>
+                <p class="text-xs text-gray-500">admin@billing.com, manager@billing.com</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section (Hidden by default) -->
+    <div id="dashboardSection" class="hidden">
+        <div class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold">Restaurant Admin Panel</h1>
+                <p class="text-sm opacity-80">Welcome, <span id="adminName">Administrator</span></p>
+            </div>
+            <div class="flex items-center gap-4">
+                <nav class="flex gap-4">
+                    <a href="/" class="text-white hover:bg-white hover:bg-opacity-10 px-4 py-2 rounded transition-colors">Home</a>
+                    <a href="/admin" class="text-white hover:bg-white hover:bg-opacity-10 px-4 py-2 rounded transition-colors">Dashboard</a>
+                    <a href="/user" class="text-white hover:bg-white hover:bg-opacity-10 px-4 py-2 rounded transition-colors">User Portal</a>
+                </nav>
+                <button id="logoutBtn" class="bg-white bg-opacity-20 text-white px-4 py-2 rounded transition-colors hover:bg-opacity-30">
+                    Logout
+                </button>
+            </div>
+        </div>
+
+    <div class="max-w-7xl mx-auto p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-gray-700 font-semibold mb-4">Total Bills</h3>
+                <div class="text-3xl font-bold text-primary" id="totalBillsDisplay">0</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-gray-700 font-semibold mb-4">Total Revenue</h3>
+                <div class="text-3xl font-bold text-primary" id="totalRevenue">₹0</div>
+            </div>
+        </div>
+
+        <!-- Menu Management Section -->
+        <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Menu Management</h2>
+            <form id="createProductForm" class="space-y-6 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div>
+                        <label for="productName" class="block text-sm font-semibold text-gray-700 mb-2">Item Name</label>
+                        <input type="text" id="productName" name="productName" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                               placeholder="Enter menu item name">
+                    </div>
+                    <div>
+                        <label for="productCategory" class="block text-sm font-semibold text-gray-700 mb-2">Category</label>
+                        <div class="flex gap-2">
+                            <select id="productCategory" name="productCategory" required 
+                                    class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">Select Category</option>
+                                <!-- Categories will be loaded here -->
+                            </select>
+                            <button type="button" id="addCategoryBtn" 
+                                    class="px-4 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-semibold text-sm">
+                                + Add
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="productBranch" class="block text-sm font-semibold text-gray-700 mb-2">Branch</label>
+                        <select id="productBranch" name="productBranch" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Select Branch</option>
+                            <option value="Main Branch">Main Branch</option>
+                            <option value="Downtown">Downtown</option>
+                            <option value="Mall">Mall</option>
+                            <option value="Airport">Airport</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="productShortcut" class="block text-sm font-semibold text-gray-700 mb-2">Shortcut Key</label>
+                        <input type="text" id="productShortcut" name="productShortcut" required maxlength="3"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                               placeholder="e.g., P01, B12" style="text-transform: uppercase;">
+                    </div>
+                    <div>
+                        <label for="productPrice" class="block text-sm font-semibold text-gray-700 mb-2">Price (₹ INR)</label>
+                        <input type="number" id="productPrice" name="productPrice" step="0.01" required min="0"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                               placeholder="0.00">
+                    </div>
+                </div>
+                <button type="submit" class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-lg font-semibold text-lg transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-xl">
+                    Add Menu Item
+                </button>
+            </form>
+
+            <!-- Branch Filter Section -->
+            <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                <div class="flex items-center gap-4">
+                    <label for="branchFilter" class="text-sm font-semibold text-gray-700">Filter by Branch:</label>
+                    <select id="branchFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">All Branches</option>
+                        <option value="Main Branch">Main Branch</option>
+                        <option value="Downtown">Downtown</option>
+                        <option value="Mall">Mall</option>
+                        <option value="Airport">Airport</option>
+                    </select>
+                    <span id="filteredCount" class="text-sm text-gray-600">Showing all items</span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">ID</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Item Name</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Category</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Branch</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Shortcut</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Price (₹)</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody" class="divide-y divide-gray-200">
+                        <tr>
+                            <td colspan="4" class="px-6 py-8 text-center text-gray-500">
+                                Loading menu items...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Recent Bills</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Bill ID</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Amount</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Description</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Branch</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Order Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billsTableBody" class="divide-y divide-gray-200">
+                        <!-- Bills will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Category Management Modal -->
+    <div id="categoryModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Add New Category</h3>
+                <button id="closeCategoryModal" class="text-gray-500 hover:text-gray-700 text-2xl font-bold">&times;</button>
+            </div>
+            
+            <!-- Add New Category -->
+            <div class="p-6 bg-gray-50 rounded-lg">
+                <form id="addCategoryForm" class="space-y-4">
+                    <div>
+                        <label for="newCategoryName" class="block text-sm font-medium text-gray-700 mb-2">
+                            Category Name *
+                        </label>
+                        <input type="text" id="newCategoryName" placeholder="Enter category name" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div class="flex gap-3">
+                        <button type="submit" class="flex-1 bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors font-semibold">
+                            Add Category
+                        </button>
+                        <button type="button" id="cancelCategoryModal" class="flex-1 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition-colors font-semibold">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
